@@ -1,1 +1,342 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiBot - Оптимизация работы компании</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="mobile-header">
+            <button class="btn-menu" id="menuToggle" aria-label="Открыть меню">
+                <i class="fas fa-bars"></i>
+            </button>
+        <div class="mobile-logo">
+            <i class="fas fa-robot"></i>
+            <span>OptiBot</span>
+        </div>
+    </div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            
+        <button class="btn-close-sidebar" id="closeSidebar" aria-label="Закрыть меню">
+            <i class="fas fa-times"></i>
+        </button>
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>OptiBot</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Чат-бот</span>
+                </button>
+                <button class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Аналитика</span>
+                </button>
+                <button class="nav-item" data-section="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Задачи</span>
+                </button>
+                <button class="nav-item" data-section="history">
+                    <i class="fas fa-history"></i>
+                    <span>История</span>
+                </button>
+                <button class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Настройки</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">А</div>
+                    <div class="user-details">
+                        <span class="user-name">Александр</span>
+                        <span class="user-role">Администратор</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Chat section -->
+            <section class="section active" id="chat-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Чат-бот оптимизации</h1>
+                        <p>Ваш помощник в оптимизации рабочих процессов</p>
+                    </div>
+                    <button class="btn-new-chat" id="newChatBtn">
+                        <i class="fas fa-plus"></i> Новый чат
+                    </button>
+                </header>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    Здравствуйте! Я OptiBot — ваш помощник по оптимизации работы компании. Чем могу помочь сегодня?
+                                </div>
+                                <div class="message-time">Сейчас</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-suggestions" id="chatSuggestions">
+                        <button class="suggestion-btn">Проанализируй задачи</button>
+                        <button class="suggestion-btn">Оптимизируй процессы</button>
+                        <button class="suggestion-btn">Покажи отчёты</button>
+                        <button class="suggestion-btn">Найди узкие места</button>
+                    </div>
+
+                    <form class="chat-input-form" id="chatForm">
+                        <div class="chat-input-wrapper">
+                            <button type="button" class="btn-attach" id="attachBtn" title="Прикрепить файл">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input 
+                                type="text" 
+                                id="chatInput" 
+                                class="chat-input" 
+                                placeholder="Напишите сообщение..." 
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="btn-send" title="Отправить">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Analytics section -->
+            <section class="section" id="analytics-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Аналитика процессов</h1>
+                        <p>Ключевые метрики эффективности</p>
+                    </div>
+                </header>
+
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Эффективность</span>
+                            <span class="stat-value">87%</span>
+                            <span class="stat-change positive">+5% за неделю</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Выполнено задач</span>
+                            <span class="stat-value">1,247</span>
+                            <span class="stat-change positive">+12% за неделю</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Сэкономлено времени</span>
+                            <span class="stat-value">142ч</span>
+                            <span class="stat-change positive">+23ч за неделю</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fce7f3; color: #db2777;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Активных сотрудников</span>
+                            <span class="stat-value">48</span>
+                            <span class="stat-change neutral">Без изменений</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h3>Динамика эффективности</h3>
+                        <div class="chart-bars">
+                            <div class="chart-bar" style="height: 45%"><span>Пн</span></div>
+                            <div class="chart-bar" style="height: 62%"><span>Вт</span></div>
+                            <div class="chart-bar" style="height: 78%"><span>Ср</span></div>
+                            <div class="chart-bar" style="height: 55%"><span>Чт</span></div>
+                            <div class="chart-bar" style="height: 88%"><span>Пт</span></div>
+                            <div class="chart-bar" style="height: 70%"><span>Сб</span></div>
+                            <div class="chart-bar" style="height: 40%"><span>Вс</span></div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Распределение задач</h3>
+                        <div class="pie-chart">
+                            <div class="pie-legend">
+                                <div class="legend-item"><span class="dot" style="background:#3b82f6"></span> Разработка — 35%</div>
+                                <div class="legend-item"><span class="dot" style="background:#10b981"></span> Маркетинг — 25%</div>
+                                <div class="legend-item"><span class="dot" style="background:#f59e0b"></span> Поддержка — 20%</div>
+                                <div class="legend-item"><span class="dot" style="background:#ef4444"></span> Прочее — 20%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks section -->
+            <section class="section" id="tasks-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Активные задачи</h1>
+                        <p>Управление задачами и приоритетами</p>
+                    </div>
+                    <button class="btn-new-chat" id="addTaskBtn">
+                        <i class="fas fa-plus"></i> Добавить задачу
+                    </button>
+                </header>
+
+                <div class="tasks-list" id="tasksList">
+                    <div class="task-item" data-priority="high">
+                        <div class="task-priority high"></div>
+                        <div class="task-content">
+                            <h4>Оптимизировать процесс онбординга</h4>
+                            <p>Сократить время адаптации новых сотрудников на 30%</p>
+                            <div class="task-meta">
+                                <span><i class="far fa-calendar"></i> До 15 июня</span>
+                                <span><i class="fas fa-user"></i> Отдел HR</span>
+                            </div>
+                        </div>
+                        <span class="task-status in-progress">В работе</span>
+                    </div>
+                    <div class="task-item" data-priority="medium">
+                        <div class="task-priority medium"></div>
+                        <div class="task-content">
+                            <h4>Автоматизировать отчётность</h4>
+                            <p>Настроить автоматическую генерацию отчётов</p>
+                            <div class="task-meta">
+                                <span><i class="far fa-calendar"></i> До 20 июня</span>
+                                <span><i class="fas fa-user"></i> Отдел аналитики</span>
+                            </div>
+                        </div>
+                        <span class="task-status pending">Ожидает</span>
+                    </div>
+                    <div class="task-item" data-priority="low">
+                        <div class="task-priority low"></div>
+                        <div class="task-content">
+                            <h4>Обновить документацию процессов</h4>
+                            <p>Актуализировать регламенты и инструкции</p>
+                            <div class="task-meta">
+                                <span><i class="far fa-calendar"></i> До 30 июня</span>
+                                <span><i class="fas fa-user"></i> Отдел качества</span>
+                            </div>
+                        </div>
+                        <span class="task-status completed">Выполнено</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History section -->
+            <section class="section" id="history-section">
+                <header class="section-header">
+                    <div>
+                        <h1>История запросов</h1>
+                        <p>Все ваши взаимодействия с ботом</p>
+                    </div>
+                </header>
+
+                <div class="history-list" id="historyList">
+                    <div class="history-item">
+                        <div class="history-icon"><i class="fas fa-comment"></i></div>
+                        <div class="history-content">
+                            <p>Проанализируй эффективность отдела продаж</p>
+                            <span>Сегодня, 14:32</span>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-icon"><i class="fas fa-comment"></i></div>
+                        <div class="history-content">
+                            <p>Найди узкие места в процессе производства</p>
+                            <span>Сегодня, 11:15</span>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-icon"><i class="fas fa-comment"></i></div>
+                        <div class="history-content">
+                            <p>Создай отчёт по KPI за месяц</p>
+                            <span>Вчера, 16:45</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings section -->
+            <section class="section" id="settings-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Настройки</h1>
+                        <p>Персонализация вашего помощника</p>
+                    </div>
+                </header>
+
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3>Общие настройки</h3>
+                        <div class="setting-item">
+                            <div>
+                                <label>Уведомления</label>
+                                <p>Получать уведомления о новых задачах</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div>
+                                <label>Автосохранение чатов</label>
+                                <p>Автоматически сохранять историю диалогов</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div>
+                                <label>Звук сообщений</label>
+                                <p>Воспроизводить звук при новом сообщении</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
