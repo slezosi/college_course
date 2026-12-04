@@ -260,7 +260,7 @@ const closeSidebar = document.getElementById('closeSidebar');
 function openSidebar() {
     sidebar.classList.add('open');
     sidebarOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden'; // блокируем скролл фона
+    document.body.style.overflow = 'hidden'; 
 }
 
 function closeSidebarFn() {
